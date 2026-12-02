@@ -26,6 +26,9 @@ class ExportStaticSite extends Command
         File::deleteDirectory($dist);
         File::ensureDirectoryExists($dist);
 
+        // Không cần database khi xuất web tĩnh (môi trường CI không có sẵn).
+        config(['session.driver' => 'array', 'cache.default' => 'array']);
+
         $kernel = app(\Illuminate\Contracts\Http\Kernel::class);
 
         foreach (self::PAGES as $uri => $file) {
