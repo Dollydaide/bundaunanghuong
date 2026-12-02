@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 // Dữ liệu nội dung của website. Sửa tại đây để cập nhật menu, chi nhánh, liên hệ.
 return [
