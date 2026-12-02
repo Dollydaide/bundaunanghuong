@@ -26,7 +26,6 @@ jobs:
       - run: |
           cp .env.example .env
           php artisan key:generate
-      # Äá»•i bundaunanghuong.xyz thÃ nh tÃªn miá»n tháº­t cá»§a báº¡n
       - run: php artisan site:export --domain=bundaunanghuong.xyz
       - uses: actions/upload-pages-artifact@v3
         with:
