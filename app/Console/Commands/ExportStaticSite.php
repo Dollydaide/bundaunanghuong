@@ -39,7 +39,8 @@ class ExportStaticSite extends Command
                 return self::FAILURE;
             }
             // Đổi URL tuyệt đối thành đường dẫn gốc để chạy được ở mọi tên miền.
-            $html = str_replace('http://localhost', '', $response->getContent());
+            // Thay 'http://localhost/' trước để đường dẫn trang chủ ('http://localhost') trở thành '/' thay vì chuỗi rỗng ''.
+            $html = str_replace(['http://localhost/', 'http://localhost'], '/', $response->getContent());
             $path = $dist.'/'.$file;
             File::ensureDirectoryExists(dirname($path));
             File::put($path, $html);
